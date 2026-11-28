@@ -1,5 +1,5 @@
 
-class afifo_seq extends uvm_sequence#(transaction);
+class afifo_read_sequence extends uvm_sequence#(transaction);
 `uvm_object_utils(generator)
   
    transaction afifo_trans;
