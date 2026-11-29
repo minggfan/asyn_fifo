@@ -8,13 +8,13 @@ endfunction
  
 afifo_read_driver drv_r;
 afifo_read_monitor mon_r;
-uvm_sequencer #(trans) sqr;
+uvm_sequencer #(afifo_transaction) seqr;
  
 virtual function void build_phase(uvm_phase phase);
 super.build_phase(phase);
     drv_r = afifo_read_driver::type_id::create("drv_r",this);
     mon_r = afifo_read_monitor::type_id::create("mon_r",this);
-    seqr = uvm_sequencer#(transaction)::type_id::create("seqr", this);
+    seqr = uvm_sequencer#(afifo_transaction)::type_id::create("seqr", this);
 endfunction
  
 virtual function void connect_phase(uvm_phase phase);

@@ -3,7 +3,7 @@ class afifo_read_driver extends uvm_driver#(transaction);
   `uvm_component_utils(afifo_read_driver)
  
   transaction tr;
-  virtual mul_if mif;
+  virtual asyn_fifo_interface afifo_vif;
  
   function new(input string path = "afifo_read_driver", uvm_component parent = null);
     super.new(path,parent);
@@ -11,7 +11,7 @@ class afifo_read_driver extends uvm_driver#(transaction);
  
   virtual function void build_phase(uvm_phase phase);
   super.build_phase(phase);
-    if(!uvm_config_db#(virtual mul_if)::get(this,"","mif",mif))//uvm_test_top.env.agent.drv.aif
+    if(!uvm_config_db#(virtual asyn_fifo_interface)::get(this,"","afifo_vif",afifo_vif))//uvm_test_top.env.agent.drv.aif
       `uvm_error("drv","Unable to access Interface");
   endfunction
   
