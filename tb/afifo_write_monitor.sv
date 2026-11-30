@@ -4,7 +4,7 @@ class afifo_write_monitor extends uvm_monitor;
  
 uvm_analysis_port#(transaction) send;
 transaction tr;
-virtual mul_if mif;
+virtual asyn_fifo_interface afifo_vif;
  
     function new(input string inst = "afifo_write_monitor", uvm_component parent = null);
     super.new(inst,parent);
@@ -14,7 +14,7 @@ virtual mul_if mif;
     super.build_phase(phase);
     tr = transaction::type_id::create("tr");
     send = new("send", this);
-    if(!uvm_config_db#(virtual mul_if)::get(this,"","mif",mif))//uvm_test_top.env.agent.drv.aif
+    if(!uvm_config_db#(virtual asyn_fifo_interface)::get(this,"","afifo_vif",afifo_vif))//uvm_test_top.env.agent.drv.aif
       `uvm_error("drv","Unable to access Interface");
     endfunction
     
@@ -22,9 +22,9 @@ virtual mul_if mif;
     virtual task run_phase(uvm_phase phase);
     forever begin
     #20;
-    tr.a = mif.a;
-    tr.b = mif.b;
-    tr.y = mif.y;
+    tr.a = afifo_vif.a;
+    tr.b = afifo_vif.b;
+    tr.y = afifo_vif.y;
     `uvm_info("MON", $sformatf("a : %0d  b : %0d  y : %0d", tr.a, tr.b, tr.y), UVM_NONE);
     send.write(tr);
     end
