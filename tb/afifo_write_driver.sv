@@ -11,7 +11,7 @@ class afifo_write_driver extends uvm_driver#(transaction);
  
   virtual function void build_phase(uvm_phase phase);
   super.build_phase(phase);
-    if(!uvm_config_db#(virtual asyn_fifo_interface)::get(this,"","afifo_vif",afifo_vif))//uvm_test_top.env.agent.drv.aif
+    if(!uvm_config_db#(virtual asyn_fifo_interface)::get(this,"","afifo_vif",afifo_w_drv_vif))
       `uvm_error("drv","Unable to access Interface");
   endfunction
   

@@ -14,7 +14,7 @@ virtual asyn_fifo_interface afifo_vif;
     super.build_phase(phase);
     tr = transaction::type_id::create("tr");
     send = new("send", this);
-    if(!uvm_config_db#(virtual asyn_fifo_interface)::get(this,"","afifo_vif",afifo_vif))//uvm_test_top.env.agent.drv.aif
+    if(!uvm_config_db#(virtual asyn_fifo_interface)::get(this,"","afifo_vif",afifo_w_mon_vif))
       `uvm_error("drv","Unable to access Interface");
     endfunction
     
